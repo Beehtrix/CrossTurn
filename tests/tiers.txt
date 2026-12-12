@@ -87,6 +87,7 @@ full test_dev_test_first_installed_acceptance
 full test_discovery_installed_acceptance
 full test_estimation_step_acceptance
 full test_install
+full test_link_rule_acceptance
 full test_metrics_dir_from_settings_acceptance
 full test_notifications_removal
 full test_process_metrics_acceptance
