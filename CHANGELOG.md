@@ -487,6 +487,13 @@ before this file existed and has no Git tag; 0.2.0 is the first tagged version (
   answers as a source and returns its questions in the file's format, and the main agent starts
   the `po` to append them and record the answers the `analyst` applied, also when no `po` ran for
   the task; without a named file, its questions still reach you in the chat.
+- Links have no underline by default: navigation, menus, cards, buttons and standalone links never
+  have one, and a link inside running text has none at rest but needs at least 3:1 contrast against
+  the surrounding text and a cue that is not color alone on hover and focus (WCAG 1.4.1). The rule
+  lives in the `ux-review` skill, which reports a link that breaks it; the `ux` agent follows it,
+  and the `web-dev` and `flutter-dev` skills say how to build it in CSS and in rich text. A
+  project's instructions or design system still win, so a project that wants underlined links
+  keeps them.
 
 ### Removed
 - The `reviewer`, `security-reviewer`, `privacy-reviewer`, `db-reviewer`, `performance-reviewer`,
