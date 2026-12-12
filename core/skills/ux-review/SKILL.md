@@ -1,6 +1,6 @@
 ---
 name: ux-review
-description: The review of a diff that changes a user interface - when it applies, the confirmed design and guidelines to check it against, the states, accessibility, internationalization, layout and copy to check in priority order and the findings to report. Read by the UX reviewer role, never invoked on its own.
+description: The review of a diff that changes a user interface - when it applies, the confirmed design and guidelines to check it against, the link rule, the states, accessibility, internationalization, layout and copy to check in priority order and the findings to report. Read by the UX reviewer role and, for its link rule, by the UX designer, never invoked on its own.
 disable-model-invocation: true
 ---
 
@@ -13,6 +13,15 @@ When the diff changes a user interface: screens, components, layout, styles, use
 ## Sources
 
 Read the project's instructions, the rules for the changed areas and any design system, component library or copy guidelines the project documents; they and the confirmed design, when there is one, define the expected patterns and states. Do not invent product rules or visual design the project has not documented.
+
+## Link rule
+
+This section is the single source of how links look: the `ux` agent follows it when designing, the stack skills say how to build it and this review checks it. The project's instructions, design system or confirmed design take precedence: a project that wants underlined links keeps them.
+
+- Navigation, menus, cards, buttons and standalone links have no underline.
+- A link inside running text (a paragraph or a sentence) has no underline at rest, but has at least 3:1 contrast against the surrounding text, besides its contrast against the background, and shows a cue that is not color alone (an underline or another) on hover and on keyboard focus, with visible focus kept (WCAG 1.4.1, technique G183).
+
+Report as a finding: a link in running text that differs from it only by color, without the 3:1 contrast or without the cue on hover or focus; an underline on navigation, menus, cards, buttons or standalone links, unless the project asks for it.
 
 ## What to evaluate
 
