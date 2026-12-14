@@ -29,7 +29,7 @@ flowchart TD
     dev["dev (or devops)"]
     writer[tech-writer]
     reviewer["dev-reviewer (change-review)"]
-    specialized["one dev-reviewer run per review skill: secure-code-review, api-review, privacy-review, db-review, performance-review; ux-reviewer for interfaces"]
+    specialized["one dev-reviewer run per review skill: secure-code-review, api-review, privacy-review, db-review, performance-review, observability-review; ux-reviewer for interfaces"]
     qa[qa]
     pr["dev delivery: pull request and its checks"]
     merge(["Human review and merge"])

@@ -59,6 +59,7 @@ CHANGELOG_ENTRIES = {
     "The `dev` now reads the observability step of the `devops` skill": "Changed",
     "`observability-review` skill, hidden, installed for Claude Code": "Added",
     "Rerun `./scripts/install.sh` to link the new `observability-review` skill": "Upgrade",
+    "The Reviewer step of the global instructions gains the `observability-review` trigger": "Changed",
 }
 
 

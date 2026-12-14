@@ -1,6 +1,6 @@
 ---
 name: dev-reviewer
-description: Senior, independent, read-only review of a bounded diff in any repository, with the knowledge of the `dev` role — the whole diff with the `change-review` skill, or one review skill per run when the diff meets its trigger (security, privacy, database, API or performance), and also the tests that QA or the second AI adds. Use as the Reviewer of the Analyst → Dev → Reviewer → QA team, in a fresh context; it never edits.
+description: Senior, independent, read-only review of a bounded diff in any repository, with the knowledge of the `dev` role — the whole diff with the `change-review` skill, or one review skill per run when the diff meets its trigger (security, privacy, database, API, performance or observability), and also the tests that QA or the second AI adds. Use as the Reviewer of the Analyst → Dev → Reviewer → QA team, in a fresh context; it never edits.
 tools: Read, Glob, Grep, Bash
 disallowedTools: Write, Edit
 ---

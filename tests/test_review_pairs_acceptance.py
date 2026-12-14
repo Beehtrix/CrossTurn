@@ -495,7 +495,9 @@ class TriggerTests(unittest.TestCase):
 
         self.assertEqual(sorted(old), ["api-review", "db-review", "performance-review", "privacy-review",
                                        "secure-code-review", "ux-review"])
-        self.assertEqual(new, old)
+        # Issue #167: the `observability-review` skill came later, with a trigger of its own.
+        self.assertEqual({skill: trigger for skill, trigger in new.items() if skill != "observability-review"}, old)
+        self.assertEqual(set(new) - set(old), {"observability-review"})
 
 
 if __name__ == "__main__":

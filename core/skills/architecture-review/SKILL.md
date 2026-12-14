@@ -24,7 +24,7 @@ In priority order:
 4. Risks, reversibility and migration: the risks and their signals are named, an expensive or irreversible step is justified, and data or contract migrations have an order, a rollback path and compatibility for existing consumers.
 5. Cost and performance: running cost, load, latency and growth are estimated from the sources or marked as assumptions; no new service, datastore, framework or dependency where the existing ones suffice (see the `engineering-principles` rule).
 6. Slicing: each step is small, independently verifiable, mapped to the acceptance criteria it satisfies and assigned to a role, and the test strategy can prove it (see the `testing` rule).
-7. Review skills: which of the `secure-code-review`, `privacy-review`, `db-review`, `api-review`, `performance-review` and `ux-review` skills the review of the diff will need, named here so the plan accounts for them; point to them instead of reviewing their areas in depth.
+7. Review skills: which of the `secure-code-review`, `privacy-review`, `db-review`, `api-review`, `performance-review`, `ux-review` and `observability-review` skills the review of the diff will need, named here so the plan accounts for them; point to them instead of reviewing their areas in depth.
 
 Separate evidence from hypothesis. Each finding needs a concrete scenario: what the proposal says, what happens when it is built that way, and why it matters. Do not manufacture findings or repeat what the proposal already handles.
 

@@ -28,6 +28,7 @@ fast test_discovery
 fast test_discovery_acceptance
 fast test_discovery_template_acceptance
 fast test_finding_classification_acceptance
+fast test_observability_activation
 fast test_observability_review
 fast test_observability_source
 fast test_observability_source_acceptance

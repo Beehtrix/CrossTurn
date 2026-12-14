@@ -488,6 +488,14 @@ before this file existed and has no Git tag; 0.2.0 is the first tagged version (
   integration), not only on infrastructure changes, so a feature is instrumented as it is built;
   the `dev-reviewer` generated from it checks the diff with the same knowledge. See decision record
   0012.
+- The Reviewer step of the global instructions gains the `observability-review` trigger: one more
+  `dev-reviewer` run, in a fresh context, when a diff adds a service, job, asynchronous processing
+  or external integration, changes logging, metrics, tracing or alerting configuration, or the
+  acceptance criteria set an operational requirement. A changed log line or changed error handling
+  alone does not call for it; a swallowed error stays with the `change-review` skill. The
+  `architect-reviewer` can name it among the review skills a design will need, and the second
+  AI's architecture answer accepts it, still in `v: 1`, with up to seven review skills. See
+  decision record 0012.
 - The `analyst` and `po` agents now filter every question before recording it for you: a question
   is blocking only when only the business owner (you or the client) knows or decides the answer,
   a slice would be blocked or a rule invented without it, and the answer is not already, even in
