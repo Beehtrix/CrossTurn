@@ -390,8 +390,9 @@ class SkillOptionRefusalTests(PhaseRunTestCase):
         return errors
 
     def test_ac43_a_value_outside_the_closed_list_is_never_repeated(self) -> None:
-        closed = ("error: --skill must be change-review, secure-code-review, privacy-review, db-review, api-review or "
-                  "performance-review")
+        # Issue #167: `observability-review` closes the list.
+        closed = ("error: --skill must be change-review, secure-code-review, privacy-review, db-review, api-review, "
+                  "performance-review or observability-review")
 
         for value in (SYNTHETIC_VALUE, f"db-review {SYNTHETIC_VALUE}", f"../{SYNTHETIC_VALUE}", f"{SYNTHETIC_VALUE}\nok",
                       f"--{SYNTHETIC_VALUE}", "DB-Review", ""):

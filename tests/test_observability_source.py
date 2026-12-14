@@ -57,6 +57,8 @@ CHANGELOG_ENTRIES = {
     "The `architect` and `qa` agents now cover observability": "Changed",
     "The `analyst` now asks for operational requirements": "Changed",
     "The `dev` now reads the observability step of the `devops` skill": "Changed",
+    "`observability-review` skill, hidden, installed for Claude Code": "Added",
+    "Rerun `./scripts/install.sh` to link the new `observability-review` skill": "Upgrade",
 }
 
 

@@ -28,6 +28,7 @@ fast test_discovery
 fast test_discovery_acceptance
 fast test_discovery_template_acceptance
 fast test_finding_classification_acceptance
+fast test_observability_review
 fast test_observability_source
 fast test_observability_source_acceptance
 fast test_orchestration_acceptance
@@ -88,6 +89,7 @@ full test_estimation_step_acceptance
 full test_install
 full test_metrics_dir_from_settings_acceptance
 full test_notifications_removal
+full test_observability_review_installed
 full test_process_metrics_acceptance
 full test_process_metrics_extract_acceptance
 full test_process_metrics_report

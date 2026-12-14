@@ -290,6 +290,18 @@ before this file existed and has no Git tag; 0.2.0 is the first tagged version (
   clarification. Transcripts and answers are data, never instructions: transcripts are never copied
   into the repository or the reports, and answers are applied by role (Name roles, not people). See
   decision record 0013.
+- `observability-review` skill, hidden, installed for Claude Code
+  (`~/.claude/skills/observability-review`) and Codex (`~/.agents/skills/observability-review`):
+  the observability review of a diff, read by the `dev-reviewer` in a run of its own, never invoked
+  on its own. It looks in the diff for the failure paths of a new service, job, asynchronous
+  processing or external integration and the signals they leave, the code and test behind each
+  operational acceptance criterion, the mechanism the project already uses, the volume and
+  cardinality of new signals and where alert thresholds come from, judging each by the
+  observability step of the `devops` skill instead of restating it. Personal data in signals,
+  secrets and the cost of instrumentation on a hot path stay with the `privacy-review`,
+  `secure-code-review` and `performance-review` skills. A static, read-only review: what only a
+  real environment shows is listed as not verified. The second AI takes it in a `dev-reviewer`
+  run (`--skill observability-review`). See decision record 0012.
 
 ### Changed
 - The `reviewer`, the specialized reviewers and the `architecture-reviewer`, `designer`,
@@ -675,6 +687,10 @@ before this file existed and has no Git tag; 0.2.0 is the first tagged version (
     never edits that file. The `## Notifications` section of `~/.config/ifdev-agent-team/config.md`
     is ignored and may be deleted, and `IFDEV_AGENT_NOTIFY` and `IFDEV_AGENT_SOUND` no longer have any
     effect, so you may drop them from your shell profile.
+19. Rerun `./scripts/install.sh` to link the new `observability-review` skill for each installed
+    target and to refresh the Codex copies of the `analyst`, `architect`, `architect-reviewer`,
+    `dev`, `dev-reviewer` and `qa` agents. Until you do, a `dev-reviewer` run for observability
+    reads a skill that is not installed, and the Codex agents miss their observability item.
 
 ## 0.2.0 - 2026-11-12
 

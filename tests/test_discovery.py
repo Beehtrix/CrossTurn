@@ -356,9 +356,10 @@ class DecisionRecordAppliedAnswersTests(unittest.TestCase):
 class ReadmeCountTests(unittest.TestCase):
     """F9 of the issue's QA: the README counts the skills `core/skills` holds."""
 
-    def test_the_readme_counts_twenty_six_skills(self) -> None:
-        self.assertEqual(len([path for path in (REPO_ROOT / "core/skills").iterdir() if path.is_dir()]), 26)
-        self.assertIn("**Twenty-six skills**", read("README.md"))
+    def test_the_readme_counts_twenty_seven_skills(self) -> None:
+        # Issue #167: the `observability-review` skill.
+        self.assertEqual(len([path for path in (REPO_ROOT / "core/skills").iterdir() if path.is_dir()]), 27)
+        self.assertIn("**Twenty-seven skills**", read("README.md"))
 
 
 class UserDocsPrivacyTests(unittest.TestCase):
