@@ -23,6 +23,7 @@ Apply this on top of what the project defines, which wins when it is more specif
 - Offline and failure: decide what happens without network, on timeouts and on server errors; keep the user's input when a request fails.
 - Text and layout: no fixed heights for text, support large font scales and small screens, and avoid overflow.
 - Accessibility: semantic labels for icons and images, touch targets of at least 48 dp, focus order that matches reading order, contrast from the theme, and reduced motion respected for animations.
+- Links in rich text, following the link rule of the `ux-review` skill: a `TextSpan` link with `TextDecoration.none` at rest, a color from the theme with at least 3:1 contrast against the surrounding text, and an underline or another cue that is not color on hover (the span's `onEnter` and `onExit`) and on keyboard focus, which a span with a recognizer does not take: on the web and desktop, where every link must be reachable by keyboard, the link goes in a `WidgetSpan` with a focusable widget aligned to the text baseline (`alignment: PlaceholderAlignment.baseline`, `baseline: TextBaseline.alphabetic`); a widget span does not wrap across lines, so keep the link text short.
 - Strings visible to users go through the project's localization mechanism when it has one.
 
 ## Platform, privacy and stores

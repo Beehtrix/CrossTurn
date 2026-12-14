@@ -364,6 +364,14 @@ REVIEW_POINTER = re.compile(
     re.M,
 )
 
+# The link rule (issue #180) is defined once, in its section of the `ux-review` skill, and the files that apply it name
+# it. The guard against a second definition is heuristic: the technique that defines the exception (G183) appears
+# nowhere else in core/ or targets/; WCAG 1.4.1 is not a marker, since it is also cited about color outside links.
+LINK_RULE_SOURCE = "core/skills/ux-review/SKILL.md"
+LINK_RULE_SECTION = re.compile(r"^## Link rule\n(?:(?!^## ).*\n?)*", re.M)
+LINK_RULE_MARKER = re.compile(r"\bG183\b")
+LINK_RULE_REFERENCE = "the link rule of the `ux-review` skill"
+LINK_RULE_REFERRERS = ("core/agents/ux.md", "core/skills/flutter-dev/SKILL.md", "core/skills/web-dev/SKILL.md")
 
 SAFE_YAML_KEY = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
 # PyYAML quotes the offending input (characters, tags, aliases) in its problem strings.
@@ -740,6 +748,25 @@ def check_instrument_mentions(texts: dict[str, str], report: Report) -> None:
                    else "is named only in its own skill, never in another skill or a role addendum")
         for match in INSTRUMENT_TOKEN.finditer(text):
             report.add(rel, f"'{match.group(0)}' {message}", line_of(text, match.start()))
+
+
+def check_link_rule(texts: dict[str, str], report: Report) -> None:
+    section = LINK_RULE_SECTION.search(texts.get(LINK_RULE_SOURCE, ""))
+
+    if section is None or not LINK_RULE_MARKER.search(section.group(0)):
+        report.add(LINK_RULE_SOURCE, "the link rule must be defined in its '## Link rule' section")
+
+    for rel, text in sorted(texts.items()):
+        if rel == LINK_RULE_SOURCE or not rel.startswith(("core/", "targets/")):
+            continue
+
+        for match in LINK_RULE_MARKER.finditer(text):
+            report.add(rel, f"'{match.group(0)}' belongs only to the link rule of {LINK_RULE_SOURCE}; name it instead",
+                       line_of(text, match.start()))
+
+    for rel in LINK_RULE_REFERRERS:
+        if rel in texts and LINK_RULE_REFERENCE not in texts[rel]:
+            report.add(rel, f"must name {LINK_RULE_REFERENCE}")
 
 
 def check_codex_agents(texts: dict[str, str], report: Report) -> None:
@@ -1254,6 +1281,7 @@ def validate(root: Path) -> Report:
     check_role_addenda(texts, candidates, report)
     check_review_pairs(root, texts, candidates, report)
     check_instrument_mentions(texts, report)
+    check_link_rule(texts, report)
     check_skill_invocation_policy(texts, candidates, report)
     check_delegated_skills(root, texts, candidates, report)
     check_commit_table(texts, report)
