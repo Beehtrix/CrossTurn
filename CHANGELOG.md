@@ -466,6 +466,11 @@ before this file existed and has no Git tag; 0.2.0 is the first tagged version (
   acceptance criterion that declares an observable signal as a scenario, proven by a local
   automated test, and lists what only a real environment shows as not verified. See decision
   record 0012.
+- The `analyst` now asks for operational requirements, only when a change creates failure modes
+  someone must detect: a non-functional requirement with testable acceptance criteria, pointing to
+  the observability step of the `devops` skill. Thresholds, service level objectives, retention
+  and who receives an alert, when the project does not document them, become an open question or
+  a recorded assumption. See decision record 0012.
 - The `analyst` and `po` agents now filter every question before recording it for you: a question
   is blocking only when only the business owner (you or the client) knows or decides the answer,
   a slice would be blocked or a rule invented without it, and the answer is not already, even in

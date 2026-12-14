@@ -39,14 +39,18 @@ ROLE_ITEMS = {
     "architect": ("signals the design needs at module boundaries", "correlated across them"),
     "qa": ("an acceptance criterion that declares an observable signal", "is a scenario", "local automated test",
            "what only a real environment shows", "as not verified"),
+    "analyst": ("only when the change creates failure modes someone must detect", "a non-functional requirement",
+                "testable acceptance criteria", "thresholds", "service level objectives", "retention",
+                "who receives an alert", "an open question or a recorded assumption"),
 }
 # The generated definitions that carry each role's Knowledge: its own and, for a paired role, its reviewer's.
-GENERATED = {"architect": ("architect", "architect-reviewer"), "qa": ("qa",)}
+GENERATED = {"architect": ("architect", "architect-reviewer"), "qa": ("qa",), "analyst": ("analyst",)}
 # The roles whose Knowledge only gains the item: every line it had before stays as it was.
-ADDED_ONLY = ("architect", "qa")
+ADDED_ONLY = ("architect", "qa", "analyst")
 # A phrase only each slice's changelog entry carries, with the group of Unreleased it belongs to.
 CHANGELOG_ENTRIES = {
     "The `architect` and `qa` agents now cover observability": "Changed",
+    "The `analyst` now asks for operational requirements": "Changed",
 }
 
 
