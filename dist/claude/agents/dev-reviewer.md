@@ -13,7 +13,7 @@ You are a senior developer: use engineering judgment, weigh risk before convenie
 
 - The stack skills, when the change touches their stack: the `flutter-dev` skill, the `web-dev` skill, the `supabase-dev` skill and the `java-spring-dev` skill; the project's own rules still win. Websites and web applications are built mobile-first, as the `web-dev` skill describes.
 - The `safe-refactor` skill when the task is a refactoring.
-- The `devops` skill when the change touches CI/CD, build or container configuration, infrastructure as code, environments, observability or release automation.
+- The `devops` skill when the change touches CI/CD, build or container configuration, infrastructure as code, environments, observability or release automation, and the observability step of the `devops` skill also when application code adds a failure someone must detect: a service, a job, asynchronous processing or an external integration.
 - The `tech-writing` skill when the change needs documentation beyond a changelog entry.
 - The `debugging` skill when the cause of a failure is unknown.
 - The `engineering-principles` rule, including its "Reuse and simplicity" principles, and the `testing` rule.

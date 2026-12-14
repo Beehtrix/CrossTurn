@@ -471,6 +471,11 @@ before this file existed and has no Git tag; 0.2.0 is the first tagged version (
   the observability step of the `devops` skill. Thresholds, service level objectives, retention
   and who receives an alert, when the project does not document them, become an open question or
   a recorded assumption. See decision record 0012.
+- The `dev` now reads the observability step of the `devops` skill also when application code adds
+  a failure someone must detect (a service, a job, asynchronous processing or an external
+  integration), not only on infrastructure changes, so a feature is instrumented as it is built;
+  the `dev-reviewer` generated from it checks the diff with the same knowledge. See decision record
+  0012.
 - The `analyst` and `po` agents now filter every question before recording it for you: a question
   is blocking only when only the business owner (you or the client) knows or decides the answer,
   a slice would be blocked or a rule invented without it, and the answer is not already, even in

@@ -42,15 +42,21 @@ ROLE_ITEMS = {
     "analyst": ("only when the change creates failure modes someone must detect", "a non-functional requirement",
                 "testable acceptance criteria", "thresholds", "service level objectives", "retention",
                 "who receives an alert", "an open question or a recorded assumption"),
+    "dev": ("- The `devops` skill when the change touches CI/CD, build or container configuration, infrastructure as code,"
+            " environments, observability or release automation, and ", "also when application code",
+            "a service, a job, asynchronous processing or an external integration"),
 }
 # The generated definitions that carry each role's Knowledge: its own and, for a paired role, its reviewer's.
-GENERATED = {"architect": ("architect", "architect-reviewer"), "qa": ("qa",), "analyst": ("analyst",)}
-# The roles whose Knowledge only gains the item: every line it had before stays as it was.
-ADDED_ONLY = ("architect", "qa", "analyst")
+GENERATED = {"architect": ("architect", "architect-reviewer"), "qa": ("qa",), "analyst": ("analyst",),
+             "dev": ("dev", "dev-reviewer")}
+# The roles whose Knowledge only gains the item, every line it had before staying as it was, or, for the `dev`, whose
+# item takes the place of the line that started as below (and still starts its item).
+KEPT_KNOWLEDGE = {"architect": None, "qa": None, "analyst": None, "dev": "- The `devops` skill when "}
 # A phrase only each slice's changelog entry carries, with the group of Unreleased it belongs to.
 CHANGELOG_ENTRIES = {
     "The `architect` and `qa` agents now cover observability": "Changed",
     "The `analyst` now asks for operational requirements": "Changed",
+    "The `dev` now reads the observability step of the `devops` skill": "Changed",
 }
 
 
@@ -212,12 +218,13 @@ class RoleItemTests(unittest.TestCase):
                         self.assertIn(f"\n{item}\n", read(path))
 
     def test_the_knowledge_only_gains_the_item(self) -> None:
-        for role in ADDED_ONLY:
+        for role, replaced in KEPT_KNOWLEDGE.items():
             before = knowledge(read_before(f"core/agents/{role}.md", ROLES_BEFORE_COMMIT)).split("\n")
             after = knowledge(read(f"core/agents/{role}.md")).split("\n")
 
             with self.subTest(role=role):
-                self.assertEqual([line for line in after if line != role_item(role)], before)
+                self.assertEqual([line for line in after if line != role_item(role)],
+                                 [line for line in before if not (replaced and line.startswith(replaced))])
 
     def test_the_qa_limits_are_unchanged(self) -> None:
         before = section(read_before("core/agents/qa.md", ROLES_BEFORE_COMMIT), "Limits")
