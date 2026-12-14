@@ -135,7 +135,7 @@ class SourceTests(unittest.TestCase):
 
 
 class BoundaryTests(unittest.TestCase):
-    """AC10, decision 6: the boundaries live in the new skill only; the neighbouring skills are not edited."""
+    """AC10, decision 6: the boundaries live in the new skill only; the neighbouring skills state none of them and do not name it."""
 
     def test_each_boundary_points_to_its_skill_instead_of_duplicating(self) -> None:
         sources = section(skill_text(), "Sources and boundaries")

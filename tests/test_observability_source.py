@@ -221,8 +221,8 @@ class RoleItemTests(unittest.TestCase):
                         self.assertIn(f"\n{item}\n", read(path))
 
     def test_the_knowledge_keeps_its_earlier_lines_and_only_the_item_names_the_source(self) -> None:
-        # Each earlier line is still found rather than the whole section pinned, so later changes may edit the Knowledge
-        # for other reasons without breaking this test.
+        # Each earlier line is still found rather than the whole section pinned, so later changes may add or reorder
+        # Knowledge items without breaking this test; the earlier lines must stay as they were.
         for role, replaced in KEPT_KNOWLEDGE.items():
             before = knowledge(read_before(f"core/agents/{role}.md", ROLES_BEFORE_COMMIT)).split("\n")
             after = knowledge(read(f"core/agents/{role}.md")).split("\n")
