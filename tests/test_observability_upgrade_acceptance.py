@@ -21,13 +21,17 @@ from pathlib import Path
 from test_upgrade_acceptance import git
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-# The main commit merged into the branch of these slices: everything between it and HEAD is this change.
+# A main commit from before these slices. Later changes to main may add, move or retire other items between it and
+# HEAD, so the test derives the installer's counts from what status.sh reports before the rerun and pins only what
+# this change adds: the skill's links are among the missing ones and the six copies among the outdated ones.
 BASE_COMMIT = "9585698fe91ec024c8c7907464ad0f40e71547ec"
 SKILL = "observability-review"
 SKILL_LINKS = (f".claude/skills/{SKILL}", f".agents/skills/{SKILL}")
 # The Codex agent copies the Upgrade note says the rerun refreshes: the roles whose Knowledge or description changed.
 REFRESHED = ("analyst", "architect", "architect-reviewer", "dev", "dev-reviewer", "qa")
 BACKUPS = ".ifdev-ai-tools/backups"
+# The destinations the installer copies instead of linking (`is_copied_destination`): the Codex custom agents.
+COPY = re.compile(r"\.codex/agents/.+\.toml")
 TRIGGER = f"   - `{SKILL}`: a new service, job, asynchronous processing or external integration"
 
 
@@ -85,11 +89,18 @@ class ObservabilityUpgradeTests(unittest.TestCase):
             with self.subTest(outdated=role):
                 self.assertEqual(states.get(f".codex/agents/{role}.toml"), "outdated")
 
+        # Only states the rerun resolves without a backup: a modified, foreign or broken item would be backed up.
+        self.assertLessEqual(set(states.values()), {"ok", "missing", "outdated"}, before.stdout)
+        pending = [rel for rel, state in states.items() if state != "ok"]
+        copied = sum(1 for rel in pending if COPY.fullmatch(rel))
+        linked = len(pending) - copied
+
         # The rerun the Upgrade note asks for: a bare install.sh reinstalls the recorded targets.
         rerun = self.run_script("install.sh")
 
         self.assert_ok(rerun)
-        self.assertRegex(rerun.stdout, r"done: 2 linked, 6 copied, 0 backed up, \d+ unchanged, 0 retired removed")
+        self.assertRegex(rerun.stdout, rf"done: {linked} linked, {copied} copied, 0 backed up,"
+                                       rf" {len(states) - len(pending)} unchanged, \d+ retired removed")
         self.assertFalse((self.home / BACKUPS).exists())
 
         for rel in SKILL_LINKS:

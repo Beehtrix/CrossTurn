@@ -20,6 +20,9 @@ from test_second_ai_phase_runs import flat
 SKILL = "observability-review"
 SKILL_FILE = f"core/skills/{SKILL}/SKILL.md"
 TRIGGER_PREFIX = f"   - `{SKILL}`: "
+# Found by its own text in the whole changelog, so a release that moves Unreleased into a dated section keeps it; its
+# section and group are checked by `ChangelogTests` of test_observability_source.
+CHANGELOG_PHRASE = f"gains the `{SKILL}` trigger"
 # AC13, decision 3: the narrow trigger as the acceptance criteria word it.
 DECISION_3 = ("a new service, job, asynchronous processing or external integration; changed logging, metrics, tracing or"
               " alerting configuration; an operational requirement in the acceptance criteria.")
@@ -74,8 +77,11 @@ class TriggerConditionTests(unittest.TestCase):
     as decision 3, none missing and none added."""
 
     def test_every_statement_of_the_trigger_has_exactly_the_conditions_of_decision_3(self) -> None:
-        unreleased = flat(read("CHANGELOG.md").split("\n## Unreleased\n", 1)[1].split("\n## ", 1)[0])
-        activation = unreleased.split("gains the `observability-review` trigger", 1)[1]
+        changelog = flat(read("CHANGELOG.md"))
+
+        self.assertEqual(changelog.count(CHANGELOG_PHRASE), 1)
+
+        activation = changelog.split(CHANGELOG_PHRASE, 1)[1]
         team = re.search(r"(?m)^- \*\*Reviewer:\*\* .*$", read("docs/team.md"))[0]
         statements = {
             "core/instructions.md": trigger_line("core/instructions.md"),
