@@ -14,7 +14,7 @@ import unittest
 
 import yaml
 
-from test_observability_source import ANCHORS, REFERENCE, REPO_ROOT, SHORT_ANCHORS, SOURCE, read, read_before, step
+from test_observability_source import ANCHORS, REFERENCE, REPO_ROOT, SHORT_ANCHORS, SOURCE, read, step
 from test_review_pairs_acceptance import core_reader
 from test_second_ai_phase_runs import PhaseRunTestCase, flat, sa_roles
 
@@ -24,8 +24,6 @@ import validate  # noqa: E402
 
 SKILL = "observability-review"
 SKILL_FILE = f"core/skills/{SKILL}/SKILL.md"
-# The last commit on main before slice H2.
-BEFORE_COMMIT = "6e2fe66"
 # The review skills a `dev-reviewer` run took before this slice, in their order.
 EARLIER_DIFF_REVIEW_SKILLS = ("change-review", "secure-code-review", "privacy-review", "db-review", "api-review",
                               "performance-review")
@@ -51,6 +49,9 @@ BOUNDARIES = {
     "secure-code-review": "secrets in signals and their exposure to the `secure-code-review` skill",
     "performance-review": "the cost of instrumentation on a hot path to the `performance-review` skill",
 }
+SWALLOWED_ERROR = "a swallowed error belongs to the `change-review` skill"
+# The sentences of the boundaries, which only the new skill states.
+BOUNDARY_SENTENCES = (*BOUNDARIES.values(), SWALLOWED_ERROR)
 LIMIT = "A static, read-only review: no access to dashboards, log stores, alerting or any other remote environment"
 CLOSED = ("error: --skill must be change-review, secure-code-review, privacy-review, db-review, api-review,"
           " performance-review or observability-review")
@@ -144,15 +145,19 @@ class BoundaryTests(unittest.TestCase):
                 self.assertIn(boundary, sources)
 
         self.assertIn("when a finding is mainly about one of them, point to it instead of duplicating it.", sources)
-        self.assertIn("a swallowed error belongs to the `change-review` skill", sources)
+        self.assertIn(SWALLOWED_ERROR, sources)
 
-    def test_the_neighbouring_skills_are_unchanged(self) -> None:
+    def test_the_neighbouring_skills_do_not_state_the_boundaries(self) -> None:
+        # Only what AC10 keeps is checked, not the whole files, so a later change to a neighbour for another reason
+        # does not break this test.
         for neighbour in BOUNDARIES:
-            rel = f"core/skills/{neighbour}/SKILL.md"
+            text = read(f"core/skills/{neighbour}/SKILL.md")
 
             with self.subTest(neighbour=neighbour):
-                self.assertEqual(read(rel), read_before(rel, BEFORE_COMMIT))
-                self.assertNotIn(SKILL, read(rel))
+                self.assertNotIn(SKILL, text)
+
+                for sentence in BOUNDARY_SENTENCES:
+                    self.assertNotIn(sentence, text)
 
 
 class LimitsAndOutputTests(unittest.TestCase):

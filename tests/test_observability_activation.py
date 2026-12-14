@@ -156,15 +156,21 @@ class ListTests(unittest.TestCase):
     """AC19 and AC20: the lists that name the review skills name the new one; the records' vocabulary is unchanged."""
 
     def test_each_list_names_the_skill(self) -> None:
-        lists = {
-            "core/skills/architecture-review/SKILL.md": r"(?m)^7\. Review skills: .*$",
-            "core/skills/process-metrics/references/estimation.md": r"(?m)^3\. \*\*Review skills:\*\* .*$",
-            "docs/second-ai.md": r"(?m)^- At most 30 findings, .*at most 7 `specialized_reviewers`.*$",
-            "README.md": r"(?m)^ *specialized\[.*$",
-        }
+        lists = (
+            ("core/skills/architecture-review/SKILL.md", r"(?m)^7\. Review skills: .*$"),
+            ("core/skills/process-metrics/references/estimation.md", r"(?m)^3\. \*\*Review skills:\*\* .*$"),
+            ("docs/second-ai.md", r"(?m)^- At most 30 findings, .*at most 7 `specialized_reviewers`.*$"),
+            # The accepted values of `--skill`, up to the parenthesis that follows them.
+            ("docs/second-ai.md", r"one of `change-review` \(the default\), [^(]*"),
+            # The global skill names a project must not reuse.
+            ("docs/customization.md", r"do not reuse a global skill's name \([^)]*\)"),
+            # The layout's list of the hidden skills of the roles, across its continuation lines.
+            ("docs/development.md", r"(?m)^  skills/<role skill>/ +-> [^)]*\)"),
+            ("README.md", r"(?m)^ *specialized\[.*$"),
+        )
 
-        for rel, pattern in lists.items():
-            with self.subTest(file=rel):
+        for rel, pattern in lists:
+            with self.subTest(file=rel, pattern=pattern):
                 self.assertIn(SKILL, re.search(pattern, read(rel))[0])
 
     def test_the_team_page_names_observability_among_the_reviewer_triggers(self) -> None:

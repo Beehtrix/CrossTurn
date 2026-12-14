@@ -220,19 +220,27 @@ class RoleItemTests(unittest.TestCase):
                     with self.subTest(path=path):
                         self.assertIn(f"\n{item}\n", read(path))
 
-    def test_the_knowledge_only_gains_the_item(self) -> None:
+    def test_the_knowledge_keeps_its_earlier_lines_and_only_the_item_names_the_source(self) -> None:
+        # Each earlier line is still found rather than the whole section pinned, so later changes may edit the Knowledge
+        # for other reasons without breaking this test.
         for role, replaced in KEPT_KNOWLEDGE.items():
             before = knowledge(read_before(f"core/agents/{role}.md", ROLES_BEFORE_COMMIT)).split("\n")
             after = knowledge(read(f"core/agents/{role}.md")).split("\n")
+            item = role_item(role)
 
             with self.subTest(role=role):
-                self.assertEqual([line for line in after if line != role_item(role)],
-                                 [line for line in before if not (replaced and line.startswith(replaced))])
+                self.assertEqual([line for line in before if line not in after
+                                  and not (replaced and line.startswith(replaced))], [])
+                self.assertEqual([line for line in after if REFERENCE in line], [item])
 
-    def test_the_qa_limits_are_unchanged(self) -> None:
-        before = section(read_before("core/agents/qa.md", ROLES_BEFORE_COMMIT), "Limits")
+                if replaced:
+                    self.assertTrue(item.startswith(replaced), item)
 
-        self.assertEqual(section(read("core/agents/qa.md"), "Limits"), before)
+    def test_the_qa_limits_keep_their_earlier_lines(self) -> None:
+        before = section(read_before("core/agents/qa.md", ROLES_BEFORE_COMMIT), "Limits").split("\n")
+        after = section(read("core/agents/qa.md"), "Limits").split("\n")
+
+        self.assertEqual([line for line in before if line not in after], [])
 
 
 class ChangelogTests(unittest.TestCase):
