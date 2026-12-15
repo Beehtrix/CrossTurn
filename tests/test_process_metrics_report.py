@@ -170,7 +170,7 @@ class CommandTests(ReportTestCase):
                 self.assert_refused("error: seed: not_a_non_negative_integer\n", *self.argv(), f"--seed={seed}")
 
     def test_ac19_missing_and_unknown_options_show_names_only(self) -> None:
-        for argv, options in (((), " (--input, --out, --month, --as-of)"), ((*self.argv(), "--public", SECRET), "")):
+        for argv, options in (((), " (--input, --out, --month, --as-of)"), ((*self.argv(), "--unknown", SECRET), "")):
             with self.subTest(argv=argv):
                 err = io.StringIO()
 
@@ -181,7 +181,7 @@ class CommandTests(ReportTestCase):
                 self.assertNotIn(SECRET, err.getvalue())
                 self.assertEqual(err.getvalue().splitlines()[-1], f"error: arguments: missing_or_invalid{options}")
 
-        usage = subprocess.run([sys.executable, str(EXTRACTOR_DIR / "pm_report.py"), "--public", SECRET],
+        usage = subprocess.run([sys.executable, str(EXTRACTOR_DIR / "pm_report.py"), "--unknown", SECRET],
                                capture_output=True, text=True, timeout=60, check=False)
         self.assertEqual(usage.returncode, 2)
         self.assertNotIn(SECRET, usage.stderr)
@@ -242,7 +242,7 @@ class CommandTests(ReportTestCase):
     def test_an_unwritable_output_is_an_input_error(self) -> None:
         EMPTY.write(self.csv)
 
-        with mock.patch.object(pm_report, "write_atomic", side_effect=OSError(SECRET)):
+        with mock.patch.object(pm_report, "write_all", side_effect=OSError(SECRET)):
             self.assert_refused("error: out: not_writable\n")
 
     def test_ac26_runs_optimized_and_is_deterministic(self) -> None:
@@ -416,7 +416,8 @@ class EmptyReportTests(ReportTestCase):
             catalog = CATALOGS[language]
 
             for name, shown in catalog.items():
-                if name.startswith(("heading_", "note_", "label_")):
+                # The keys that end in `_public` are of the public version only.
+                if name.startswith(("heading_", "note_", "label_")) and not name.endswith("_public"):
                     self.assertIn(shown, report)
 
             tables = markdown_tables(report)

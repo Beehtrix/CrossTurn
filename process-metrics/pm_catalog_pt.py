@@ -215,5 +215,38 @@ CATALOG = {
         "desenvolvendo, a espera por aprovação e o tempo de entrega são sobre ela."
     ),
     "note_pseudonymous": "Apelidos e números das issues são pseudônimos, não anônimos.",
-    "line_internal": "**Interno: não publique nem compartilhe.** Ainda não há modo público.",
+    "line_internal": "**Interno: não publique nem compartilhe.** Gere a versão para publicar com `--public`.",
+    "title_public": "Relatório de métricas de processo: {month} (público)",
+    "line_public": (
+        "**Versão pública:** só os projetos próprios; ficam de fora os projetos de clientes e as invocações sem issue "
+        "dos arquivos. Um valor só aparece com N >= 20, senão aparece como suprimido, e um mês com menos de 20 issues "
+        "próprias não tem linhas e fica fora da tendência. Um total de 20 issues ou mais ainda contém um papel que "
+        "trabalhou em só algumas delas, e um total zero quer dizer que cada uma das suas partes é zero. Também ficam "
+        "de fora: apelidos, números das issues e horários, a tabela de issues, os vínculos das invocações, as issues "
+        "de outros meses, M5, as severidades de M7, as contagens de M6b, as somas do esforço, os motivos dos defeitos "
+        "que escaparam, os defeitos do QA que não são bugs de teste, as razões iguais a zero, os conflitos de tipo, os "
+        "contadores de papéis planejados ou executados de um lado só e as linhas dos revisores de segurança e de "
+        "privacidade. M6 mostra só o QA; M6b, M7 e G-P4 mostram só todos os papéis; as tabelas de esforço não mostram "
+        "revisores."
+    ),
+    "line_public_nothing": "Issues no mês: menos de 20, então nenhum valor do mês aparece.",
+    "suppressed": "suprimido",
+    "note_trend_public": (
+        "Meses até o deste relatório com 20 issues próprias ou mais; os outros ficam de fora, e os blocos são feitos "
+        "só dos meses mostrados. Cada bloco é uma série sem outra no meio; blocos não se ligam. M1 e M4 aparecem só "
+        "nos meses maduros."
+    ),
+    "note_people_public": (
+        "Este relatório não se destina a avaliar pessoas e não é válido para isso. O tempo de entrega, a espera por "
+        "aprovação e o tempo fora de subagentes são sobre as pessoas que trabalharam nas issues: com uma só pessoa "
+        "desenvolvendo, sobre ela."
+    ),
+    "table_cohort_public": "Issues cuja primeira entrada em To Homologation é no mês",
+    "table_eff_exclusions_public": "Dentro das issues elegíveis",
+    "table_escape_counters_public": "População de M1 e M4",
+    "note_m1_public": (
+        "M1 conta defeitos rotulados e abertos até 30 dias depois da primeira entrada em To Homologation, no "
+        "mês da issue de onde escaparam; zero quer dizer que nenhum foi rotulado. Pular o QA reduz M4: veja "
+        "`without_qa`."
+    ),
 }

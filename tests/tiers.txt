@@ -38,6 +38,7 @@ fast test_process_metrics_estimation
 fast test_process_metrics_extract
 fast test_process_metrics_points
 fast test_process_metrics_points_acceptance
+fast test_process_metrics_public
 fast test_process_metrics_readers
 fast test_process_metrics_report_metrics
 fast test_process_metrics_telemetry
@@ -90,6 +91,8 @@ full test_metrics_dir_from_settings_acceptance
 full test_notifications_removal
 full test_process_metrics_acceptance
 full test_process_metrics_extract_acceptance
+full test_process_metrics_public_command
+full test_process_metrics_public_properties
 full test_process_metrics_report
 full test_process_metrics_report_acceptance
 full test_process_metrics_report_data_acceptance
