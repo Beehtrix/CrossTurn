@@ -30,7 +30,7 @@ ARCHITECTURE_FAMILY = {ARCHITECT: ARCHITECT, ARCHITECT_REVIEWER: ARCHITECT_REVIE
 # The review skills of a diff that a `dev-reviewer` run may take in place of its own `review_skill`, which comes first;
 # `ux-review` stays with the `ux-reviewer` until the `ux` pair (decision record 0011, decision 9).
 DIFF_REVIEW_SKILLS = ("change-review", "secure-code-review", "privacy-review", "db-review", "api-review",
-                      "performance-review")
+                      "performance-review", "observability-review")
 # The roles of the reviewer family retired by issue #157 (decision record 0011, decision 9), each with the run that
 # replaces it. A role run with one of them is a usage error whose fixed message names that run.
 RETIRED_ROLES = {

@@ -488,8 +488,15 @@ ISSUE_157_INSTRUCTIONS = (
     ("`tech-writer`, `reviewer`, `ux-reviewer`, `security-reviewer`, `api-reviewer`, `privacy-reviewer`, `db-reviewer`, "
      "`performance-reviewer` and `qa`;", "`tech-writer`, `ux-reviewer` and `qa`;"),
 )
+# Issue #167: the `observability-review` skill gets its trigger line after the `performance-review` one.
+ISSUE_167_INSTRUCTIONS = (
+    ("a performance target in the acceptance criteria.\n6. **QA**",
+     "a performance target in the acceptance criteria.\n"
+     "   - `observability-review`: a new service, job, asynchronous processing or external integration, changed logging, "
+     "metrics, tracing or alerting configuration, or an operational requirement in the acceptance criteria.\n6. **QA**"),
+)
 ONE_OFF_WORDING["CLAUDE.md"] = (*ONE_OFF_WORDING["CLAUDE.md"], *ISSUE_141_INSTRUCTIONS, *ISSUE_143_INSTRUCTIONS,
-                             *ISSUE_144_INSTRUCTIONS, *ISSUE_157_INSTRUCTIONS)
+                             *ISSUE_144_INSTRUCTIONS, *ISSUE_157_INSTRUCTIONS, *ISSUE_167_INSTRUCTIONS)
 # Issue #143: these agents became lean or gained a Knowledge section, so their bodies are no longer compared with the
 # files before decision record 0004: tests/test_role_knowledge_skills.py checks that every line of each agent before
 # that slice is still in the agent or in the skill it follows, and `build_targets.py --check` (FreshnessTest) that

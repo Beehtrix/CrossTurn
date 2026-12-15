@@ -1057,8 +1057,9 @@ class RoleRunTests(PhaseRunTestCase):
         # Issue #144 (AC43): `--skill` belongs to the `dev-reviewer`, with the review skills of a diff only; the value is
         # never repeated, and nothing starts.
         proposal = str(self.file("p.md", PROPOSAL))
-        closed = ("error: --skill must be change-review, secure-code-review, privacy-review, db-review, api-review or "
-                  "performance-review")
+        # Issue #167: `observability-review` closes the list.
+        closed = ("error: --skill must be change-review, secure-code-review, privacy-review, db-review, api-review, "
+                  "performance-review or observability-review")
         foreign = "error: --skill is not an option of this role"
         cases = {
             "the ux-review skill, still the ux-reviewer's": ("dev-reviewer", "ux-review", closed),

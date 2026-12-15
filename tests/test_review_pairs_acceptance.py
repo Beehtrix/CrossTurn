@@ -390,8 +390,9 @@ class SkillOptionRefusalTests(PhaseRunTestCase):
         return errors
 
     def test_ac43_a_value_outside_the_closed_list_is_never_repeated(self) -> None:
-        closed = ("error: --skill must be change-review, secure-code-review, privacy-review, db-review, api-review or "
-                  "performance-review")
+        # Issue #167: `observability-review` closes the list.
+        closed = ("error: --skill must be change-review, secure-code-review, privacy-review, db-review, api-review, "
+                  "performance-review or observability-review")
 
         for value in (SYNTHETIC_VALUE, f"db-review {SYNTHETIC_VALUE}", f"../{SYNTHETIC_VALUE}", f"{SYNTHETIC_VALUE}\nok",
                       f"--{SYNTHETIC_VALUE}", "DB-Review", ""):
@@ -494,7 +495,9 @@ class TriggerTests(unittest.TestCase):
 
         self.assertEqual(sorted(old), ["api-review", "db-review", "performance-review", "privacy-review",
                                        "secure-code-review", "ux-review"])
-        self.assertEqual(new, old)
+        # Issue #167: the `observability-review` skill came later, with a trigger of its own.
+        self.assertEqual({skill: trigger for skill, trigger in new.items() if skill != "observability-review"}, old)
+        self.assertEqual(set(new) - set(old), {"observability-review"})
 
 
 if __name__ == "__main__":
