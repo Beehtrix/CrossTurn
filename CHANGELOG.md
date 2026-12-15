@@ -52,8 +52,19 @@ before this file existed and has no Git tag; 0.2.0 is the first tagged version (
   quality metrics with their guardrails, flow, trend and every exclusion counted. Medians,
   quartiles, geometric means and bootstrap intervals are shown only from the N that supports them,
   and series with another model, tool, toolkit, price version or idle cap are never pooled. It is
-  internal and descriptive, with no control group; it uses no network, clock or model and the same
-  inputs give byte-identical files. See `docs/process-metrics.md`.
+  internal and descriptive, with no control group; it uses no network, clock or model, the same
+  inputs give byte-identical files, and both files are written before either replaces its file.
+  See `docs/process-metrics.md`.
+- Public version of the monthly report (`pm_report.py --public`): writes
+  `report-YYYY-MM.public.en.md` and `report-YYYY-MM.public.pt-BR.md` from your own projects only
+  (client issues and invocations without an issue are left out before anything is computed),
+  without aliases, issue numbers, times, the table of issues, M5, the link counters or the rows of
+  the security and privacy reviewers. A value below N = 20 reads `suppressed`, and a month below 20
+  own issues has no rows and is left out of the trend; sums and breakdowns that would let a
+  suppressed part be subtracted are left out. Totals still hold the records of roles that worked in
+  few issues, and a total of zero shows that its parts are zero too. A run writes only the files of
+  its own mode, and the internal report now points to `--public`. See `docs/process-metrics.md` and
+  decision record 0006.
 - Toolkit settings: one personal file, `~/.config/ifdev-agent-team/config.md`, for the settings of
   the toolkit: which AIs you use, the AI, model and effort of each phase, where a second validation
   by another AI may happen, and the process metrics directory and the benchmark directories. The
