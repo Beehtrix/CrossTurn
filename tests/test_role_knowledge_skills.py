@@ -96,6 +96,10 @@ CONDITIONS = {
     "performance-review": ("hot path", "large or growing data", "network or database calls in loops or per item",
                            "changed caching or concurrency", "added heavy client dependencies",
                            "performance target in the acceptance criteria"),
+    # Issue #167 (decision record 0012, decision 3): the narrow trigger of the review skill added after this slice.
+    "observability-review": ("new service, job, asynchronous processing or external integration",
+                             "changed logging, metrics, tracing or alerting configuration",
+                             "operational requirement in the acceptance criteria"),
 }
 # Lines of the agents before this slice that were reworded or split, with the phrases that must still be found in the
 # role's agent or skill. Every other line moved unchanged.
@@ -149,10 +153,11 @@ REWRITTEN = {
         ),
     },
     "architecture-reviewer": {
+        # Issue #167: the `observability-review` skill joins the list.
         "Specialized reviewers: what the design will need": (
             "Review skills: which of the `secure-code-review`, `privacy-review`, `db-review`, `api-review`,"
-            " `performance-review` and `ux-review` skills the review of the diff will need, named here so the plan"
-            " accounts for them",
+            " `performance-review`, `ux-review` and `observability-review` skills the review of the diff will need, named"
+            " here so the plan accounts for them",
             "point to them instead of reviewing their areas in depth",
         ),
         "**Specialized reviewers:** which ones the diff will need": (

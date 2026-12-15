@@ -55,7 +55,7 @@ MANAGED = {
     ".local/share/ifdev-agent-team/second-ai": "second-ai",
 }
 # Issue #143: the hidden skills that hold each role's knowledge (decision record 0011, decision 2); issue #127 adds
-# `discovery` (decision record 0013).
+# `discovery` (decision record 0013) and issue #167 `observability-review` (decision record 0012).
 ROLE_SKILLS = (
     "change-review",
     "secure-code-review",
@@ -64,6 +64,7 @@ ROLE_SKILLS = (
     "api-review",
     "performance-review",
     "ux-review",
+    "observability-review",
     "architecture-review",
     "design-review",
     "product-metrics",

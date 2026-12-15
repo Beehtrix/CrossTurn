@@ -44,7 +44,7 @@ MAX_SUGGESTED = 30
 CRITERION_ID = re.compile(r"[A-Za-z][A-Za-z0-9._-]{0,15}")
 MAX_FINDINGS = 30
 MAX_ROLE_PREVIOUS_FINDINGS = 2 * MAX_FINDINGS
-MAX_REVIEWERS = 6
+MAX_REVIEWERS = 7
 MAX_QUESTIONS = 10
 MAX_TITLE = 200
 MAX_TEXT = 2000
@@ -95,9 +95,11 @@ FINDING = {"kind": str, "severity": str, "file": OPTIONAL_TEXT, "line": (int, ty
            "explanation": str, "suggestion": str}
 # The verdicts and severities of the architect-reviewer role, and what it may point to in "specialized_reviewers":
 # the review skills of the diff, and the specialized reviewers they replace (decision record 0011, decision 9), kept in
-# `v: 1`.
+# `v: 1`. A review skill without a former reviewer comes after the six that have one, so the pairs of SAME_REVIEW
+# hold (decision record 0012, decision 7).
 VERDICTS = ("approved", "approved_with_reservations", "redo")
-REVIEW_SKILLS = ("secure-code-review", "privacy-review", "db-review", "api-review", "performance-review", "ux-review")
+REVIEW_SKILLS = ("secure-code-review", "privacy-review", "db-review", "api-review", "performance-review", "ux-review",
+                 "observability-review")
 FORMER_REVIEWERS = ("security-reviewer", "privacy-reviewer", "db-reviewer", "api-reviewer", "performance-reviewer",
                     "ux-reviewer")
 SPECIALIZED = (*FORMER_REVIEWERS, *REVIEW_SKILLS)

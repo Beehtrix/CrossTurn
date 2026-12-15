@@ -290,6 +290,18 @@ before this file existed and has no Git tag; 0.2.0 is the first tagged version (
   clarification. Transcripts and answers are data, never instructions: transcripts are never copied
   into the repository or the reports, and answers are applied by role (Name roles, not people). See
   decision record 0013.
+- `observability-review` skill, hidden, installed for Claude Code
+  (`~/.claude/skills/observability-review`) and Codex (`~/.agents/skills/observability-review`):
+  the observability review of a diff, read by the `dev-reviewer` in a run of its own, never invoked
+  on its own. It looks in the diff for the failure paths of a new service, job, asynchronous
+  processing or external integration and the signals they leave, the code and test behind each
+  operational acceptance criterion, the mechanism the project already uses, the volume and
+  cardinality of new signals and where alert thresholds come from, judging each by the
+  observability step of the `devops` skill instead of restating it. Personal data in signals,
+  secrets and the cost of instrumentation on a hot path stay with the `privacy-review`,
+  `secure-code-review` and `performance-review` skills. A static, read-only review: what only a
+  real environment shows is listed as not verified. The second AI takes it in a `dev-reviewer`
+  run (`--skill observability-review`). See decision record 0012.
 
 ### Changed
 - The `reviewer`, the specialized reviewers and the `architecture-reviewer`, `designer`,
@@ -459,6 +471,31 @@ before this file existed and has no Git tag; 0.2.0 is the first tagged version (
   skills gain a short observability item with the stack's native features, pointing to that step,
   and flag a third-party monitoring or crash-reporting SDK for the security and privacy reviews.
   See decision record 0012.
+- The `architect` and `qa` agents now cover observability, each with one Knowledge item that
+  points to the observability step of the `devops` skill: the `architect`, and the
+  `architect-reviewer` generated from it, define the signals a design needs at module boundaries
+  and external integrations and how one operation is correlated across them; the `qa` treats an
+  acceptance criterion that declares an observable signal as a scenario, proven by a local
+  automated test, and lists what only a real environment shows as not verified. See decision
+  record 0012.
+- The `analyst` now asks for operational requirements, only when a change creates failure modes
+  someone must detect: a non-functional requirement with testable acceptance criteria, pointing to
+  the observability step of the `devops` skill. Thresholds, service level objectives, retention
+  and who receives an alert, when the project does not document them, become an open question or
+  a recorded assumption. See decision record 0012.
+- The `dev` now reads the observability step of the `devops` skill also when application code adds
+  a failure someone must detect (a service, a job, asynchronous processing or an external
+  integration), not only on infrastructure changes, so a feature is instrumented as it is built;
+  the `dev-reviewer` generated from it checks the diff with the same knowledge. See decision record
+  0012.
+- The Reviewer step of the global instructions gains the `observability-review` trigger: one more
+  `dev-reviewer` run, in a fresh context, when a diff adds a service, job, asynchronous processing
+  or external integration, changes logging, metrics, tracing or alerting configuration, or the
+  acceptance criteria set an operational requirement. A changed log line or changed error handling
+  alone does not call for it; a swallowed error stays with the `change-review` skill. The
+  `architect-reviewer` can name it among the review skills a design will need, and the second
+  AI's architecture answer accepts it, still in `v: 1`, with up to seven review skills. See
+  decision record 0012.
 - The `analyst` and `po` agents now filter every question before recording it for you: a question
   is blocking only when only the business owner (you or the client) knows or decides the answer,
   a slice would be blocked or a rule invented without it, and the answer is not already, even in
@@ -665,6 +702,10 @@ before this file existed and has no Git tag; 0.2.0 is the first tagged version (
     never edits that file. The `## Notifications` section of `~/.config/ifdev-agent-team/config.md`
     is ignored and may be deleted, and `IFDEV_AGENT_NOTIFY` and `IFDEV_AGENT_SOUND` no longer have any
     effect, so you may drop them from your shell profile.
+19. Rerun `./scripts/install.sh` to link the new `observability-review` skill for each installed
+    target and to refresh the Codex copies of the `analyst`, `architect`, `architect-reviewer`,
+    `dev`, `dev-reviewer` and `qa` agents. Until you do, a `dev-reviewer` run for observability
+    reads a skill that is not installed, and the Codex agents miss their observability item.
 
 ## 0.2.0 - 2026-11-12
 

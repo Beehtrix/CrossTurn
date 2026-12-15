@@ -107,6 +107,8 @@ REQUIRED_FILES = (
     "core/skills/performance-review/agents/openai.yaml",
     "core/skills/ux-review/SKILL.md",
     "core/skills/ux-review/agents/openai.yaml",
+    "core/skills/observability-review/SKILL.md",
+    "core/skills/observability-review/agents/openai.yaml",
     "core/skills/architecture-review/SKILL.md",
     "core/skills/architecture-review/agents/openai.yaml",
     "core/skills/design-review/SKILL.md",

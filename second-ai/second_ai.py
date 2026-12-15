@@ -208,8 +208,8 @@ earlier cycle, each with its "id" F1, F2..., a "resolution" (applied, deferred, 
 rejected, a "reason": the answer then confirms each one. A <reviewer role> is dev-reviewer or ux-reviewer, and any
 other --role than these, architect and architect-reviewer is a usage error, whose message names the replacing run
 for a retired reviewer role; --skill, only for dev-reviewer, is the <review skill> of the run: change-review (the
-default), secure-code-review, privacy-review, db-review, api-review or performance-review; --story-points gives the
-effort auto of the phase line, as for plan.
+default), secure-code-review, privacy-review, db-review, api-review, performance-review or observability-review;
+--story-points gives the effort auto of the phase line, as for plan.
 The --staged <directory> is the one a testing result printed, and the --accept <file> is a JSON object, at most
 64 KiB, {"manifest": "sha256:...", "paths": [...]}, with the manifest it printed and 1 to 10 of its paths.
 Run it with the system's python3 -I -S -B, outside a virtual environment. Exit status: 0 for a check without

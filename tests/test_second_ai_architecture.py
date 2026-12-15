@@ -300,9 +300,10 @@ class AnswerTests(ArchitectureTestCase):
             "unknown reviewer": architecture_answer(specialized_reviewers=[{"name": "reviewer", "reason": "r"}]),
             "repeated reviewer": architecture_answer(specialized_reviewers=[reviewer, reviewer]),
             "reviewer extra key": architecture_answer(specialized_reviewers=[{**reviewer, "severity": "high"}]),
+            # Issue #167: one name more than the seven allowed.
             "too many reviewers": architecture_answer(specialized_reviewers=[{"name": name, "reason": "r"} for name in (
                 "security-reviewer", "privacy-reviewer", "db-reviewer", "api-reviewer", "performance-reviewer", "ux-reviewer",
-                "security-reviewer")]),
+                "observability-review", "security-reviewer")]),
             "too many questions": architecture_answer(open_questions=[question] * 11),
             "question without reason": architecture_answer(open_questions=[{"question": "q"}]),
             "long reason": architecture_answer(open_questions=[{"question": "q", "reason": "r" * 2001}]),
@@ -324,7 +325,8 @@ class AnswerTests(ArchitectureTestCase):
         # F3: every list and text at its bound, of four-byte characters, is below 1 MiB and valid.
         findings = [architecture_finding(title=WIDE * 200, excerpt=WIDE * 2000, explanation=WIDE * 2000,
                                          suggestion=WIDE * 2000, file=WIDE * 500) for _ in range(30)]
-        names = ("security-reviewer", "privacy-reviewer", "db-reviewer", "api-reviewer", "performance-reviewer", "ux-reviewer")
+        names = ("security-reviewer", "privacy-reviewer", "db-reviewer", "api-reviewer", "performance-reviewer", "ux-reviewer",
+                 "observability-review")
         text = architecture_answer(summary=WIDE * 2000, findings=findings,
                                    specialized_reviewers=[{"name": name, "reason": WIDE * 2000} for name in names],
                                    open_questions=[{"question": WIDE * 2000, "reason": WIDE * 2000}] * 10)

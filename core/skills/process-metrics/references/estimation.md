@@ -18,7 +18,7 @@ When the prompt of the `po` or the `analyst` starts with `issue <repo>#<n> phase
 
 1. **Story:** the user story or the objective.
 2. **Acceptance criteria:** numbered, one per line as `AC<n> [P|A|E]: <criterion>`, each with exactly one mark: `[P]` for the main path, `[A]` for an alternative path and `[E]` for an exception, with the meanings of main, alternative and exception in [the findings guide](findings.md#class-of-a-test-bug).
-3. **Review skills:** each expected one besides `change-review` (`secure-code-review`, `privacy-review`, `db-review`, `api-review`, `performance-review`, and `ux-review`, which the `ux-reviewer` runs) with the criterion that triggers it as the reason, applying the team's criteria to the planned change.
+3. **Review skills:** each expected one besides `change-review` (`secure-code-review`, `privacy-review`, `db-review`, `api-review`, `performance-review`, `observability-review`, and `ux-review`, which the `ux-reviewer` runs) with the criterion that triggers it as the reason, applying the team's criteria to the planned change.
 4. **QA:** whether `qa` applies (not only for a documentation-only or trivial change).
 5. **Dependencies.**
 6. **Out of scope.**
