@@ -206,5 +206,36 @@ CATALOG = {
         "approval wait and the lead time are about that person."
     ),
     "note_pseudonymous": "Aliases and issue numbers are pseudonymous, not anonymous.",
-    "line_internal": "**Internal: do not publish or share it.** There is no public mode yet.",
+    "line_internal": "**Internal: do not publish or share it.** Write the version to publish with `--public`.",
+    "title_public": "Process metrics report: {month} (public)",
+    "line_public": (
+        "**Public version:** own projects only; client projects and invocations without an issue of the files are "
+        "left out. A value is shown only with N >= 20, otherwise it reads suppressed, and a month with fewer than 20 "
+        "own issues has no rows and is left out of the trend. A total over 20 issues or more still holds a role that "
+        "worked in only a few of them, and a total of zero means that each of its parts is zero. Also left out: "
+        "aliases, issue numbers and times, the table of issues, the links of the invocations, the issues of other "
+        "months, M5, the severities of M7, the counts of M6b, the sums of the effort, the reasons of escaped defects, "
+        "the QA defects that are not test bugs, the zero ratios, the class conflicts, the counters of roles planned or "
+        "run on one side only, and the rows of the security and privacy reviewers. M6 shows QA only; M6b, M7 and G-P4 "
+        "show all roles only; the effort tables show no reviewer."
+    ),
+    "line_public_nothing": "Issues in the month: fewer than 20, so no value of the month is shown.",
+    "suppressed": "suppressed",
+    "note_trend_public": (
+        "Months up to the one of this report with 20 own issues or more; the others are left out, and the blocks are "
+        "made of the months shown only. Each block is one series without another in between; blocks are not "
+        "connected. M1 and M4 appear for mature months only."
+    ),
+    "note_people_public": (
+        "This report is not meant for evaluating people and is not valid for that. The lead time, the approval wait "
+        "and the time outside subagents are about the people who worked on the issues: with one developer, about "
+        "that person."
+    ),
+    "table_cohort_public": "Issues whose first entry to To Homologation is in the month",
+    "table_eff_exclusions_public": "Inside the eligible issues",
+    "table_escape_counters_public": "Population of M1 and M4",
+    "note_m1_public": (
+        "M1 counts labelled defects opened up to 30 days after the first To Homologation, in the month of "
+        "the issue they escaped from; zero means that none was labelled. Skipping QA lowers M4: see `without_qa`."
+    ),
 }

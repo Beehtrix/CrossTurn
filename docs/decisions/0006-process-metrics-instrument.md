@@ -172,3 +172,70 @@ The effort `auto` of a phase line (0009, amendment of the same date) needs one s
 - With the mode `on`, each voter's points and the task's story points become visible on the issue, as closed integers and vocabularies.
 - External `v1` readers must accept `points` and `story_points` before planning blocks with them are posted with the mode `on`; an older reader counts them as rejected lines.
 - A vote taken again or a tie broken by the `architect` adds subagent runs before implementation.
+
+## Amendment: public monthly report (#105)
+
+- Status: Accepted (owner decisions of 2026-12-15)
+- Date: 2026-12-15
+
+### Context
+
+The monthly report (#84) is internal: it has aliases, issue numbers, rows with N = 1 and may mix client projects. The owner wants a second document, from the same extraction, that can be published. Public aggregates use only the owner's own projects (context of this record), and the finding classification amendment (#81) refused to keep security and privacy findings out of the totals, since that would undercount defects.
+
+### Options considered
+
+- **Project the computed document** (chosen): filter the loaded dataset to the own projects, build the same language-neutral document, with the trend of the months shown, and pass it through an allow-list of rules, in one new module (`process-metrics/pm_public.py`).
+- **Teach each section builder the mode:** the rule would be spread over five modules and a flag.
+- **Carry N in every cell:** changes the document model and every builder.
+- **Suppress a second term at run time:** decisions that depend on the data reveal what was removed.
+
+### Decision
+
+1. `pm_report.py --public` writes `report-YYYY-MM.public.<language>.md`. A run writes one mode only and checks and replaces only that mode's files.
+2. Only issues with `repo_kind` `own` and their rows are computed. The filter is a pure function over the loaded dataset, and one function is the only code that sees both sets. An alias with both kinds stops the public run (`alias_with_two_kinds`).
+3. The public document is a projection of the internal document of the own projects, whose trend has only the months with 20 own issues or more, its blocks made by the same rule from those months alone, so that a month below 20 changes neither the blocks nor their order. Every heading, line, table, column, parameter and counter name needs a rule; one without a rule, or a row of the trend of another month, stops the run with nothing written.
+4. Never shown: the table of issues, the link counters, the note on aliases, M5, `class_conflict`, `qa_other_defects` (of the issues with QA alone, which can be fewer than 20), the severities of M7, `zero_ratio`, the counters of defect reasons, the per-role `planned_not_run` and `unplanned` counters and the coverage counters other than `cohort` (`canceled`, `no_homologation_date` and `other_month` count the issues of every month). The Flow section is shown, with the note that it is not for evaluating people, which in the public version also names the time outside subagents.
+5. A value is shown only when the N it declares is 20 or more; otherwise a fixed marker. M4, M4b, the recurrences and M1 share both N and the maturity of the month. The G-P1 mark appears only in the trend, when both compared rows are shown.
+6. The rows of a table exist only when the own issues of their month are 20 or more; then every count of the row is shown.
+7. The rows of `security-reviewer` and `privacy-reviewer` never appear, and their records stay in the totals.
+8. Every additive relation lies inside one suppression unit, or its detail is not published:
+   - M6b, M7 and G-P4 show the row of all roles only;
+   - M6 shows the QA row only, and M6b shows N and the share without the counts of findings, since the origins of M6 add up to M6b and M6b minus G-P4 and M7 gives a part alone;
+   - the effort tables show no reviewer role, and the effort amounts show no absolute sum, since a published share and a published sum give the total. The share of a role with few issues is still shown, without its absolute value.
+9. A table left without rows by a removed role shows the rows of an empty extraction, under the rules of the run.
+
+The relations the rules keep, and one risk kept by the owner's decision (R21):
+
+| # | Relation | Treatment |
+| --- | --- | --- |
+| R1 | k and N of a fraction | the same cell |
+| R2 | M4, M4b, the recurrences and M1 | the same two N and the maturity of the month |
+| R3 | The effort shares add up to 100% per series and amount | the same N in every row; the rest is the group of the reviewers |
+| R4 | `tokens_total` is the sum of the four kinds of tokens | no absolute sum |
+| R5 | A share times the total gives the sum of a role | no absolute sum |
+| R6 | Counters that split the cohort; the N of rows that add up to a counter | one condition: the own issues of the month |
+| R7 | The roles of M7 add up to the total; the severities add up to all of them | only the total and only all severities |
+| R8 | The roles of M6b and of G-P4 add up to the total | only the total |
+| R9 | The origins of M6 times N add up to M6b | no `reviewer` and specialized rows; no counts in M6b |
+| R10 | M6b minus (G-P4 minus M7 × N) gives the improvements of QA | no counts in M6b |
+| R11 | G-P4 (decided and undecided) minus M7 × N gives the improvements of the reviewers together | the same N and series; the group of all reviewers |
+| R12 | `counted` is the sum of the numerators of M1 | no defect-reason counters |
+| R13 | `zero_ratio` is the sum of the zeros of the rows | no such counter |
+| R14 | G-P3: all roles = QA + the others | the row of all roles has a population at least that of QA, so no single term is left unknown beside a published total |
+| R15 | The row of the month repeated in the trend | the same N and the same decision |
+| R16 | The G-P1 mark depends on the month before | only with both rows shown |
+| R17 | `planned_not_run` and `unplanned` per role | all left out, in the rows of an empty extraction too |
+| R18 | The blocks of the trend and their order depend on every month in it | the trend has only the months with 20 own issues or more |
+| R19 | `canceled`, `no_homologation_date` and `other_month` count the issues of every month | only `cohort` |
+| R20 | A total of the month of the same quantity as a value suppressed below 20, with its population published beside it: `qa_other_defects`, over the issues with QA | left out |
+| R21 | `invocations_unpriced` and `invocations_incomplete` count the linked invocations of every issue of the month, estimation runs included, also of issues measured completely or counted under another reason: their population is the month, but when they are few they are a count for one or a few issues, which they do not name | kept, a residual risk |
+
+Not covered: non-linear relations other than R5; bounds from non-negativity, such as a total of zero, which shows that each of its parts is zero (zeros are not suppressed, since that would be a sign of its own); and the comparison of any two publications written from different extractions, of the same month or not, since the trend of each later month repeats the earlier ones: their difference isolates what changed in between, deleted records included.
+
+### Consequences
+
+- The measurement modules and the CSV reader are unchanged. The internal report changes one sentence, which now points to `--public`, and like the public one it now writes both files before either replaces its file.
+- A total of a group is the value of the two hidden roles when only they worked in that group. In the efficiencies per role, which leave out only those two roles, the rows of an empty extraction beside values per issue point to them in particular.
+- A new table, column, parameter, counter or mark of the internal report needs a public rule before the public mode runs again. Tests guard it, in the structures they generate (a reviewer, a specialized reviewer, the `reviewer` origin, a hidden role, QA, a series or a month below 20): every catalogue key has a rule; changing only the values of a series below N = 20, zero ratios included, keeping the counts and the totals of the month that stay published (`effort_unknown`, `invocations_unpriced`, `invocations_incomplete`, `findings_without_invocation`, the record counters and `zero_estimate`), changes no public byte; what changes with the records of the part below 20 alone is a value of an accepted total (the efficiencies of the issues, the shares of the effort and the rows of all roles of G-P3, M6b, M7 and G-P4), so a published number, block or row that depends on those records alone fails them; and no suppressed or removed integer quantity (counts, the k of k/N, a ratio of per-issue sums times N) that carries those records is a linear combination of the published ones and a constant. They do not cover non-linear relations, bounds from zero, ratios whose value times N is not an integer (R3 is checked on its own), structures they do not generate, or the totals that hold the records of the two hidden roles by this decision.
+- Any two publications written from different extractions can be compared: publish a month once, when mature, and never publish a file written after deleting data in place of one already published. After deleting records of a month already published, the trend of every later public file repeats that month without them, or leaves it out once it falls below 20 own issues.
+- Revisit when: series are pooled to reach N = 20, the owner excludes the two roles before the computation, or a table adds a relation that crosses suppression units.
