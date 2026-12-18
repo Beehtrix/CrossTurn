@@ -46,6 +46,7 @@ Delete the lines that do not apply.
 
 - Release notes: <this project keeps no CHANGELOG.md | add an entry to <release notes file>>.
 - Git (stricter than the global workflow): <branch name format>; commit scopes are <scope list>.
+- Diagrams: <this project keeps no diagrams | diagrams live in <dir>, in <format>; kept: <list>; also allowed on this host: <types>>; without this line, the agents keep Mermaid diagrams where the project already has them, else in `docs/diagrams/`.
 - Process metrics: replace this line with `process-metrics: on`, `process-metrics: local` or `process-metrics: off`, alone on its line; without it, the main agent asks on the first task with an issue.
 
 ## Project reviewers

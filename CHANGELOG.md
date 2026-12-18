@@ -557,8 +557,11 @@ before this file existed and has no Git tag; 0.2.0 is the first tagged version (
   creates the kept diagram a change makes wrong and names the diagrams it touched (or that no
   trigger was met) in its report; the `architect` names the diagrams its decision creates or
   changes and carries their blocks; `qa` checks a diagram only when an acceptance criterion asks
-  for one; the `devops` and `tech-writing` skills point to the same guidance. See decision record
-  0016.
+  for one; the `devops` and `tech-writing` skills point to the same guidance. The `change-review`
+  skill gains a seventh item, so the review flags a kept diagram that the diff leaves wrong, a
+  missing one when a trigger is met, and a type your project did not allow, and the
+  `architecture-review` skill checks that a proposal names its diagrams. The project template and
+  the customization guide gain the `Diagrams:` line. See decision record 0016.
 
 ### Removed
 - The `reviewer`, `security-reviewer`, `privacy-reviewer`, `db-reviewer`, `performance-reviewer`,

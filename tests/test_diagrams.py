@@ -29,6 +29,7 @@ SKILL_FILE = f"core/skills/{SKILL}/SKILL.md"
 # Cited as a role run by another AI sends it, also at the start of a sentence (`sa_roles.CITED_SKILL`).
 CITATION = rf"\b[Tt]he `{SKILL}` skill\b"
 MAX_SKILL_BYTES = 6 * 1024
+MAX_REVIEW_ITEM_BYTES = 200
 # The ceiling of core/instructions.md (decision record 0011, AC34).
 INSTRUCTIONS_CEILING_BYTES = 16387
 SECTIONS = ["Project line", "Format and types", "Place, names and header", "Who keeps what",
@@ -84,7 +85,17 @@ PINNED = {
         " that the change makes wrong.",
         "   - kept diagrams are documentation too: update the ones the change makes wrong, as the `diagrams` skill"
         " describes."),
+    "core/skills/architecture-review/SKILL.md": (
+        "3. Boundaries and contracts: module responsibilities are cohesive, dependencies flow one way, contracts and"
+        " data shapes at the boundaries are complete, including errors, and data ownership is clear.",
+        "   - Diagrams: the proposal names each kept diagram it creates or changes and carries its block or delta, as"
+        " the `diagrams` skill describes."),
 }
+REVIEW_ITEM = ("7. Diagrams: when the project keeps diagrams or the diff meets a diagram trigger, follow the review"
+               " section of the `diagrams` skill.")
+# The numbered labels of the `architecture-review` skill, mirrored by the engine's summary: unchanged.
+ARCHITECTURE_LABELS = ("Options", "Coherence", "Boundaries and contracts", "Risks, reversibility and migration",
+                       "Cost and performance", "Slicing", "Review skills")
 CITING_AGENTS = ("dev", "dev-reviewer", "architect", "architect-reviewer", "qa")
 
 
@@ -252,7 +263,7 @@ class GeneratedValidationAndReportTests(unittest.TestCase):
 
 class ProjectLineTests(unittest.TestCase):
     """AC5, decision 10: on by default; the project's `Diagrams:` line turns it off or names another location,
-    format or types, in the skill."""
+    format or types, in the skill, the template and the customization guide."""
 
     def test_the_skill_states_the_opt_out_and_the_other_choices(self) -> None:
         text = flat(section(skill_text(), "Project line"))
@@ -261,6 +272,28 @@ class ProjectLineTests(unittest.TestCase):
         self.assertIn(f"`{OPT_OUT}` turns it off", text)
         self.assertIn("another location, another format the project already uses, or the types also allowed on its"
                       " host", text)
+
+    def test_the_template_offers_the_line_without_choosing_the_opt_out(self) -> None:
+        template = read("docs/templates/project/AGENTS.md")
+        overrides = template.split("\n## Overrides of global defaults\n", 1)[1].split("\n## ", 1)[0]
+        lines = [line for line in overrides.splitlines() if line.startswith("- Diagrams: ")]
+
+        self.assertEqual(len(lines), 1, overrides)
+        self.assertIn("this project keeps no diagrams |", lines[0])
+        self.assertIn("diagrams live in <dir>", lines[0])
+        self.assertEqual(template.count("Diagrams:"), 1)
+        # Cycle 2 (F2): the default place is the project's own, as in the skill and the customization guide.
+        self.assertTrue(lines[0].endswith("; without this line, the agents keep Mermaid diagrams where the project"
+                                          " already has them, else in `docs/diagrams/`."), lines[0])
+
+    def test_the_customization_guide_documents_the_line(self) -> None:
+        guide = read("docs/customization.md")
+        rows = [line for line in guide.splitlines() if line.startswith("| Diagrams")]
+
+        self.assertEqual(len(rows), 1)
+        self.assertIn(f"`{OPT_OUT}`", rows[0])
+        self.assertIn("../core/skills/diagrams/SKILL.md", rows[0])
+        self.assertIn("`diagrams`", guide.split("do not reuse a global skill's name", 1)[1].split("\n", 1)[0])
 
 
 class ReviewSectionTests(unittest.TestCase):
@@ -336,6 +369,24 @@ class RoleCitationTests(unittest.TestCase):
         self.assertLess(len(instructions.encode("utf-8")), INSTRUCTIONS_CEILING_BYTES)
 
 
+class ReviewItemTests(unittest.TestCase):
+    """AC4: one short item in `change-review`; a sub-item in `architecture-review` without a new numbered label."""
+
+    def test_change_review_gains_one_short_last_item(self) -> None:
+        evaluate = section(read("core/skills/change-review/SKILL.md"), "What to evaluate")
+        items = re.findall(r"(?m)^(\d+)\. ", evaluate)
+
+        self.assertEqual(items, ["1", "2", "3", "4", "5", "6", "7"])
+        self.assertIn(f"\n{REVIEW_ITEM}\n", evaluate)
+        self.assertLessEqual(len(REVIEW_ITEM.encode("utf-8")), MAX_REVIEW_ITEM_BYTES)
+
+    def test_architecture_review_keeps_its_numbered_labels(self) -> None:
+        evaluate = section(read("core/skills/architecture-review/SKILL.md"), "What to evaluate")
+
+        self.assertEqual(tuple(re.findall(r"(?m)^\d+\. ([^:\n]+):", evaluate)), ARCHITECTURE_LABELS)
+        self.assertNotIn("diagram", read("second-ai/sa_prompt.py").lower())
+
+
 class SecondAiDefinitionTests(unittest.TestCase):
     """AC4: a role run by another AI loads the paired reviewers with the skill and its review section."""
 
@@ -348,6 +399,11 @@ class SecondAiDefinitionTests(unittest.TestCase):
 
                 self.assertIn(SKILL, skills)
                 self.assertIn("\n## Review\n", skills[SKILL])
+
+    def test_the_dev_reviewer_run_carries_the_review_item(self) -> None:
+        skills = dict(sa_roles.load("dev-reviewer", core_reader()).skills)
+
+        self.assertIn(REVIEW_ITEM, skills["change-review"])
 
     def test_a_refused_skill_makes_the_definition_unusable(self) -> None:
         with self.assertRaises(sa_roles.Unusable):

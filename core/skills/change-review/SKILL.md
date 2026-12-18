@@ -25,6 +25,7 @@ In priority order:
 4. Contracts: breakage between producers and consumers (APIs, DTOs, schemas, events).
 5. Tests: whether they exercise the changed behavior, including negative cases, not only the happy path (see the `testing` rule).
 6. Maintainability: unnecessary complexity, overengineering, relevant duplication, missed reuse of existing code, patterns or abstractions without a real problem to solve, responsibilities mixed in one unit, and scope beyond the request (see the `engineering-principles` rule). Report these with the simpler alternative (the existing code to reuse, the indirection to remove) and the cost of keeping the current form; a matter of taste is not a finding.
+7. Diagrams: when the project keeps diagrams or the diff meets a diagram trigger, follow the review section of the `diagrams` skill.
 
 Separate evidence from hypothesis. Do not manufacture findings to fill the report and do not demand style that a formatter or linter already covers.
 
