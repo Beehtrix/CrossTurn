@@ -11,7 +11,7 @@ One reviewed, versioned set of **global** defaults: a delivery process (Analyze 
 - 🧭 **A team process**: who runs when, from requirements to a pull request a human merges ([`core/instructions.md`](core/instructions.md)).
 - 📏 **Three rules**, defined once: [engineering principles](core/rules/engineering-principles.md), [testing](core/rules/testing.md) and the [Git workflow](core/rules/git-workflow.md).
 - 👥 **Fourteen agents**, each started in a fresh context, read-only where it should be ([`core/agents/`](core/agents/)); the reviewers of the `dev` and the `architect` are generated from their role, with the same knowledge.
-- 🧰 **Twenty-seven skills**: local verification, work sessions, safe refactoring, end-to-end tests, process metrics, the second validation and stack guidance, plus hidden skills that hold the Dev's delivery and each role's review checklists and knowledge.
+- 🧰 **Twenty-eight skills**: local verification, work sessions, safe refactoring, end-to-end tests, process metrics, the second validation and stack guidance, plus hidden skills that hold the Dev's delivery and each role's review checklists and knowledge.
 - 🔒 **A safe installer**: symlinks instead of copies (except the Codex custom agents, which Codex only loads as regular files), backups instead of deletion, a dry run, no elevated privileges.
 
 ## 🧭 How the team works
@@ -92,7 +92,7 @@ Only the `dev` commits, pushes and opens the pull request, in a separate deliver
 | [`second-ai`](core/skills/second-ai/SKILL.md) | Second review of the change by another AI, where your [toolkit settings](docs/second-ai.md) and the project allow it |
 | [`delivery`](core/skills/delivery/SKILL.md) | The Dev's delivery invocation: commits, pull request and its checks (read by the `dev`, never invoked on its own) |
 | [`change-review`](core/skills/change-review/SKILL.md), [`secure-code-review`](core/skills/secure-code-review/SKILL.md), [`privacy-review`](core/skills/privacy-review/SKILL.md), [`db-review`](core/skills/db-review/SKILL.md), [`api-review`](core/skills/api-review/SKILL.md), [`performance-review`](core/skills/performance-review/SKILL.md), [`ux-review`](core/skills/ux-review/SKILL.md), [`observability-review`](core/skills/observability-review/SKILL.md), [`architecture-review`](core/skills/architecture-review/SKILL.md), [`design-review`](core/skills/design-review/SKILL.md) | Review checklists, triggers and findings, read by the `dev-reviewer` (one run each), the `architect-reviewer` and the `ux-reviewer`, never invoked on their own |
-| [`product-metrics`](core/skills/product-metrics/SKILL.md), [`visual-identity`](core/skills/visual-identity/SKILL.md), [`devops`](core/skills/devops/SKILL.md), [`tech-writing`](core/skills/tech-writing/SKILL.md), [`debugging`](core/skills/debugging/SKILL.md) | Role knowledge read by the agents that cite it, never invoked on its own |
+| [`product-metrics`](core/skills/product-metrics/SKILL.md), [`visual-identity`](core/skills/visual-identity/SKILL.md), [`devops`](core/skills/devops/SKILL.md), [`tech-writing`](core/skills/tech-writing/SKILL.md), [`debugging`](core/skills/debugging/SKILL.md), [`diagrams`](core/skills/diagrams/SKILL.md) | Role knowledge read by the agents that cite it, never invoked on its own |
 | [`web-dev`](core/skills/web-dev/SKILL.md), [`flutter-dev`](core/skills/flutter-dev/SKILL.md), [`supabase-dev`](core/skills/supabase-dev/SKILL.md), [`java-spring-dev`](core/skills/java-spring-dev/SKILL.md) | Stack guidance, read only when a change touches that stack |
 
 ## 🔌 Supported tools

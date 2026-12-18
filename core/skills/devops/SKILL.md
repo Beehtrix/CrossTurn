@@ -22,6 +22,7 @@ disable-model-invocation: true
 4. Add or update automated checks for every new or changed behavior, test first where the `testing` rule asks for it: pipeline and script tests, policy or lint rules, container build and smoke checks, infrastructure validation or plan tests, as the project's tooling allows.
 5. Verify locally with read-only or dry-run commands the project defines: linters for workflows, shell and containers, `build` without push, `validate`, `plan` or `diff` against local or mocked state. Fix failures you caused; report pre-existing failures separately.
 6. Update in-scope documentation (runbooks, environment and deploy notes) and the project's changelog entry (`CHANGELOG.md`, "Unreleased" section) when the project keeps one.
+   - a change to a deployment boundary also updates the kept architecture diagram, as the `diagrams` skill describes.
 
 ## Remote steps
 

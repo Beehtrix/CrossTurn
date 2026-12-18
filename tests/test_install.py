@@ -55,7 +55,8 @@ MANAGED = {
     ".local/share/ifdev-agent-team/second-ai": "second-ai",
 }
 # Issue #143: the hidden skills that hold each role's knowledge (decision record 0011, decision 2); issue #127 adds
-# `discovery` (decision record 0013) and issue #167 `observability-review` (decision record 0012).
+# `discovery` (decision record 0013), issue #167 `observability-review` (decision record 0012) and issue #184
+# `diagrams` (decision record 0016).
 ROLE_SKILLS = (
     "change-review",
     "secure-code-review",
@@ -73,6 +74,7 @@ ROLE_SKILLS = (
     "tech-writing",
     "debugging",
     "discovery",
+    "diagrams",
 )
 MANAGED.update({f".claude/skills/{skill}": f"core/skills/{skill}" for skill in ROLE_SKILLS})
 # Destinations added after decision record 0004: a machine installed before it has no link there.

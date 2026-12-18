@@ -125,6 +125,8 @@ REQUIRED_FILES = (
     "core/skills/debugging/agents/openai.yaml",
     "core/skills/discovery/SKILL.md",
     "core/skills/discovery/agents/openai.yaml",
+    "core/skills/diagrams/SKILL.md",
+    "core/skills/diagrams/agents/openai.yaml",
     "config.example.md",
     "settings/toolkit_settings.py",
     "settings/ts_schema.py",

@@ -21,6 +21,7 @@ In priority order:
 1. Options: the options compared are viable and include the smallest change to the current architecture; a simpler or better option is not missing; the reasons the others lost hold.
 2. Coherence: the recommendation agrees with the accepted decision records, the project's instructions and the architecture the code actually has, or names the record it supersedes and why.
 3. Boundaries and contracts: module responsibilities are cohesive, dependencies flow one way, contracts and data shapes at the boundaries are complete, including errors, and data ownership is clear.
+   - Diagrams: the proposal names each kept diagram it creates or changes and carries its block or delta, as the `diagrams` skill describes.
 4. Risks, reversibility and migration: the risks and their signals are named, an expensive or irreversible step is justified, and data or contract migrations have an order, a rollback path and compatibility for existing consumers.
 5. Cost and performance: running cost, load, latency and growth are estimated from the sources or marked as assumptions; no new service, datastore, framework or dependency where the existing ones suffice (see the `engineering-principles` rule).
 6. Slicing: each step is small, independently verifiable, mapped to the acceptance criteria it satisfies and assigned to a role, and the test strategy can prove it (see the `testing` rule).
