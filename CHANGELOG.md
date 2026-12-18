@@ -313,6 +313,17 @@ before this file existed and has no Git tag; 0.2.0 is the first tagged version (
   `secure-code-review` and `performance-review` skills. A static, read-only review: what only a
   real environment shows is listed as not verified. The second AI takes it in a `dev-reviewer`
   run (`--skill observability-review`). See decision record 0012.
+- `diagrams` skill, hidden, installed for Claude Code (`~/.claude/skills/diagrams`) and Codex
+  (`~/.agents/skills/diagrams`) and read by the `dev`, the `architect`, `qa` and their reviewers,
+  never invoked on its own: your project's ER, architecture and, where one exists, domain model
+  diagrams are kept as Mermaid in Markdown, in the project's diagrams location or `docs/diagrams/`,
+  and updated in the same branch as the change that makes them wrong. Only `flowchart`,
+  `sequenceDiagram`, `classDiagram`, `stateDiagram-v2` and `erDiagram` are used unless your
+  project allows more; each file says what code it describes (`Sources:`) and what it leaves out
+  (`Not covered:`). The `architect` writes the initial ER and architecture blocks in its proposal,
+  sequence, state, activity and use case diagrams are drawn only above the skill's criteria, a
+  person checks the rendering in the pull request, and nothing is installed or generated for you.
+  See decision record 0016.
 
 ### Changed
 - The `reviewer`, the specialized reviewers and the `architecture-reviewer`, `designer`,
@@ -542,6 +553,12 @@ before this file existed and has no Git tag; 0.2.0 is the first tagged version (
   and the `web-dev` and `flutter-dev` skills say how to build it in CSS and in rich text. A
   project's instructions or design system still win, so a project that wants underlined links
   keeps them.
+- The roles now keep your project's diagrams up to date, on by default: the `dev` updates or
+  creates the kept diagram a change makes wrong and names the diagrams it touched (or that no
+  trigger was met) in its report; the `architect` names the diagrams its decision creates or
+  changes and carries their blocks; `qa` checks a diagram only when an acceptance criterion asks
+  for one; the `devops` and `tech-writing` skills point to the same guidance. See decision record
+  0016.
 
 ### Removed
 - The `reviewer`, `security-reviewer`, `privacy-reviewer`, `db-reviewer`, `performance-reviewer`,
@@ -717,6 +734,11 @@ before this file existed and has no Git tag; 0.2.0 is the first tagged version (
     target and to refresh the Codex copies of the `analyst`, `architect`, `architect-reviewer`,
     `dev`, `dev-reviewer` and `qa` agents. Until you do, a `dev-reviewer` run for observability
     reads a skill that is not installed, and the Codex agents miss their observability item.
+20. Rerun `./scripts/install.sh` to link the new `diagrams` skill for each installed target and to
+    refresh the Codex copies of the `architect`, `architect-reviewer`, `dev`, `dev-reviewer` and
+    `qa` agents. Until you do, those agents cite a skill that is not installed. The guidance is on
+    by default, also for projects installed before it: to turn it off in a project, add the line
+    `Diagrams: this project keeps no diagrams` to its `AGENTS.md`.
 
 ## 0.2.0 - 2026-11-12
 

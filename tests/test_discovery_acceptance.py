@@ -183,8 +183,8 @@ class DocsTests(unittest.TestCase):
     def test_the_skills_paragraph_lists_the_hidden_role_skills_with_discovery(self) -> None:
         skills = flat(section(self.team, "Skills"))
 
-        # Issue #167: sixteen with the `observability-review` skill.
-        self.assertIn("Sixteen hidden role skills", skills)
+        # Issue #167: sixteen with the `observability-review` skill; issue #184: seventeen with the `diagrams` skill.
+        self.assertIn("Seventeen hidden role skills", skills)
         self.assertIn("[`discovery`](../core/skills/discovery/SKILL.md) (the `po`, which writes the questions file, and"
                       " the `analyst`)", skills)
 
@@ -192,15 +192,16 @@ class DocsTests(unittest.TestCase):
         development = flat(read("docs/development.md"))
         installation = flat(read("docs/installation.md"))
 
-        # Issue #167: one more link per target and one more role skill, the `observability-review` skill.
-        for phrase in ("(forty-seven links)", "the sixteen hidden skills of the roles' knowledge", "tech-writing,"
-                       " debugging, discovery)", "thirty links and fourteen copies", "the twenty-seven skills;"
-                       " work-session, delivery and the sixteen role skills have agents/openai.yaml"):
+        # Issue #167: one more link per target and one more role skill, the `observability-review` skill; issue #184
+        # one more again, the `diagrams` skill.
+        for phrase in ("(forty-eight links)", "the seventeen hidden skills of the roles' knowledge", "tech-writing,"
+                       " debugging, discovery, diagrams)", "thirty-one links and fourteen copies", "the twenty-eight"
+                       " skills; work-session, delivery and the seventeen role skills have agents/openai.yaml"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, development)
 
-        for phrase in ("forty-seven links for `claude`, and for `codex` thirty links",
-                       "(forty-seven for `claude` and thirty for `codex`"):
+        for phrase in ("forty-eight links for `claude`, and for `codex` thirty-one links",
+                       "(forty-eight for `claude` and thirty-one for `codex`"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, installation)
 

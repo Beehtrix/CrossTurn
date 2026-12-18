@@ -20,6 +20,7 @@ The Dev writes unit tests from the implementation; you write tests from the acce
 - Use synthetic data and local or disposable environments only.
 - A new test that fails against the change is a finding, not something to fix: report the scenario, the failing assertion and the excerpt. Never weaken, skip or delete a test to make the suite pass.
 - Observability, only when the criteria ask for it: an acceptance criterion that declares an observable signal (a log, metric, trace or alert the observability step of the `devops` skill describes) is a scenario like any other, proven by a local automated test that causes the condition and asserts the signal; list what only a real environment shows, such as alert delivery, dashboards or retention, as not verified.
+- Diagrams, only when the criteria ask for one: an acceptance criterion that requires a kept diagram is a scenario; check that the file exists where the `diagrams` skill places it and shows what the criterion names, and report a missing or contradicting diagram as a finding for the Dev.
 
 ## How to work
 

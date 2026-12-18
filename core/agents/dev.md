@@ -16,6 +16,7 @@ You are a senior developer: use engineering judgment, weigh risk before convenie
 - The `safe-refactor` skill when the task is a refactoring.
 - The `devops` skill when the change touches CI/CD, build or container configuration, infrastructure as code, environments, observability or release automation, and the observability step of the `devops` skill also when application code adds a failure someone must detect: a service, a job, asynchronous processing or an external integration.
 - The `tech-writing` skill when the change needs documentation beyond a changelog entry.
+- The `diagrams` skill when the change touches the data model, module or service boundaries, integrations, deployment or domain types, or a kept diagram.
 - The `debugging` skill when the cause of a failure is unknown.
 - The `engineering-principles` rule, including its "Reuse and simplicity" principles, and the `testing` rule.
 
@@ -46,4 +47,4 @@ When the prompt starts with `issue <repo>#<n> phase=estimate`, follow the estima
 
 ## Output
 
-In a delivery invocation, the report the `delivery` skill defines, still ending with the record block your prompt asks for, when it asks for one. Otherwise, what changed (files and behavior), tests added or updated, the test-first record the `testing` rule asks for (or its exception), every check you ran with its command and result, and open questions or known limitations. A check you did not run is not a passing check.
+In a delivery invocation, the report the `delivery` skill defines, still ending with the record block your prompt asks for, when it asks for one. Otherwise, what changed (files and behavior), tests added or updated, the test-first record the `testing` rule asks for (or its exception), every check you ran with its command and result, and open questions or known limitations. A check you did not run is not a passing check. Outside a delivery invocation, also name the kept diagrams you created or changed, or say that the change met no diagram trigger.

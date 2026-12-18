@@ -15,6 +15,7 @@ Read the project's instructions, its documentation and style conventions, glossa
 1. Identify each reader, what they need to do and what they already know; write in the project's language and tone.
 2. Lead with the task or outcome; use numbered steps for procedures, examples that run against the documented behavior, and the prerequisites, limits and errors the reader will meet.
 3. Keep one source for each fact: link to the existing reference instead of copying it, and update every place that the change makes wrong.
+   - kept diagrams are documentation too: update the ones the change makes wrong, as the `diagrams` skill describes.
 4. Use synthetic data in examples; never include real secrets, tokens, internal hostnames or personal data.
 5. For release notes and changelog entries, follow the project's format (for example Keep a Changelog under "Unreleased") and describe the change from the reader's point of view, not the implementation's.
 6. Check what you can locally without running the application: links and anchors, references to files, commands and options that exist in the repository, and the project's documentation linters when it defines them.
