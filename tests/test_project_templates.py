@@ -12,6 +12,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -33,7 +34,10 @@ AGENT = ".claude/agents/domain-reviewer.md"
 def load_validator():
     spec = importlib.util.spec_from_file_location("templates_validate", REPO_ROOT / "scripts/validate.py")
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    # As when run as a script, the validator imports its sibling generator from the repository.
+    with mock.patch.dict(sys.modules), mock.patch.object(sys, "path", [str(REPO_ROOT / "scripts"), *sys.path]):
+        sys.modules.pop("build_targets", None)
+        spec.loader.exec_module(module)
     return module
 
 
